@@ -14,6 +14,7 @@ const news = defineCollection({
     images: z.array(z.string()).min(1).optional(),
     imageAlts: z.array(z.string()).min(1).optional(),
     imageFit: z.enum(['cover', 'contain']).optional(),
+    video: z.string().optional(),
     externalUrl: z.string().url().optional(),
   }).refine((entry) => {
     const hasSingleImage = Boolean(entry.image && entry.imageAlt);

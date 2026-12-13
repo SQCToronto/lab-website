@@ -13,6 +13,7 @@ interface Props {
       images?: string[];
       imageAlts?: string[];
       imageFit?: 'cover' | 'contain';
+      imageGap?: boolean;
       video?: string;
       externalUrl?: string;
     };
@@ -21,7 +22,7 @@ interface Props {
 }
 
 const { entry, featured = false } = Astro.props;
-const { title, date, category, summary, image, imageAlt, images, imageAlts, imageFit, video, externalUrl } = entry.data;
+const { title, date, category, summary, image, imageAlt, images, imageAlts, imageFit, imageGap, video, externalUrl } = entry.data;
 const dateLabel = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const media = images?.length ? images.map((src, index) => ({ src, alt: imageAlts?.[index] ?? '' })) : image ? [{ src: image, alt: imageAlt ?? '' }] : [];
 ---
@@ -30,7 +31,7 @@ const media = images?.length ? images.map((src, index) => ({ src, alt: imageAlts
   {video && <div class="news-video"><video controls preload="metadata" playsinline aria-label={title}><source src={withBase(video) + '#t=0.1'} type="video/mp4" />Your browser does not support video playback.</video><button class="video-play" type="button" aria-label={`Play ${title}`}>▶</button></div>}
   {media.length === 1 && <img src={withBase(media[0].src)} alt={media[0].alt} loading="lazy" />}
   {media.length > 1 && (
-    <div class="news-card-media news-card-media-collage" aria-label={`Photos for ${title}`}>
+    <div class:list={['news-card-media', 'news-card-media-collage', { 'collage-spaced': imageGap }]} aria-label={`Photos for ${title}`}>
       {media.map(({ src, alt }) => <img src={withBase(src)} alt={alt} loading="lazy" />)}
     </div>
   )}
@@ -91,6 +92,8 @@ const media = images?.length ? images.map((src, index) => ({ src, alt: imageAlts
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: hidden;
   }
+
+  .news-card-media-collage.collage-spaced { gap: 0.5rem; }
 
   .news-card-media img {
     width: 100%;

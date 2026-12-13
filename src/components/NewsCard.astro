@@ -93,7 +93,8 @@ const media = images?.length ? images.map((src, index) => ({ src, alt: imageAlts
     overflow: hidden;
   }
 
-  .news-card-media-collage.collage-spaced { gap: 0.5rem; }
+  .news-card-media-collage.collage-spaced { gap: 0.5rem; aspect-ratio: 16 / 9; }
+  .news-card.figure-fit-contain .news-card-media-collage.collage-spaced img { object-fit: cover; }
 
   .news-card-media img {
     width: 100%;
